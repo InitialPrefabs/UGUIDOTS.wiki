@@ -39,3 +39,8 @@ throw a ***warning*** message in the Console stating that conversion will be ski
 If your structural hierarchy changes, it's highly recommended that your `BakedCanvasData` is updated with the new 
 structure of the hierarchy. In this case, you would click the `Update Baked Canvas` button, so that the representation 
 at the **Instance ID** is updated.
+
+### Removing Baked Information
+
+Click the `Remove Baked Canvas` data to remove the baked information from the Scriptable Object. This will set the 
+`Instance ID` to 0, which is an invalid ID.
