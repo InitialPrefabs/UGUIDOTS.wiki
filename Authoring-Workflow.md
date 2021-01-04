@@ -1,6 +1,7 @@
 # Authoring UI
 
 Authoring UI is aimed to be seamless. You author your UI as usual.
+
 * Create a canvas
 * Create children UI elements
 * Parent and group elements together
@@ -8,11 +9,19 @@ Authoring UI is aimed to be seamless. You author your UI as usual.
 The major difference is where the UI is supposed to live. Instead, the UI lives in a subscene. This is so that the 
 GameObjects are converted to their entity format.
 
+## Subscenes
+To create a subscene, right click in your Hierarchy Window and select, "New Subscene." You can create an empty subscene 
+now and move GameObjects to the subscene later or create subscenes from a selection of GameObjects.
+
+![subscenes](images/subscenes.png)
+
+**Subscenes convert your GameObjects into an Entity on a background thread so not all Unity APIs are supported.**
+
 ## Baking Data
 
 One of the caveats of the using UGUI and Unity's subscenes is that data needs to be embedded into `MonoBehaviour`s. 
 Because UGUI needs to always update to keep the data relevant, the data only lives when the subscene is opened. To 
-work around this, we bake data to a `ScriptableObject` called the `BakedCanvasData` and we read this data on 
+work around this, we bake transform data to a `ScriptableObject` called the `BakedCanvasData` and we read this data on 
 conversion. 
 
 ### Creating the `BakedCanvasData` Scriptable Object
@@ -33,6 +42,15 @@ When first adding the component, you will get a warning stating:
 Click the **Bake Canvas Hierarchy** button to bake the data to the Scriptable Object. Canvases that are not baked will 
 throw a ***warning*** message in the Console stating that conversion will be skipped. All baked canvases will store the 
 **Instance ID** at that point in time. This is how each canvas is mapped.
+
+---
+
+**When baking infomation, make sure that your screen resolution matches your ideal reference resolution that you are 
+working with. This ensures that your initial transform has a 1:1 ratio of what you are currently editing in.**
+
+**So if your reference resolution is 1920 x 1080, ensure your game view has a resolution of 1920 x 1080.**
+
+---
 
 ### Updating Baked Information
 
