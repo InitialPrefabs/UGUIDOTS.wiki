@@ -1,5 +1,3 @@
-# Conversion Systems
-
 ## How does conversion work?
 
 When you build your UI in your a subscene, Unity automatically converts all GameObjects to their entity format. This 

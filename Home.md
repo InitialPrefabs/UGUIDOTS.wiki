@@ -1,4 +1,5 @@
 # What is UGUIDOTS?
+
 UGUIDOTS is a library to interface Unity UGUI with the Data Oriented Tech Stack (DOTS). This is not a replacement to 
 UGUI, but an enhancement instead by using Unity's conversion pipeline. The aim is to provide a much more efficient UI 
 that is minimalist and bloat free. 

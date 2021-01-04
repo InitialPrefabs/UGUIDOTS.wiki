@@ -1,5 +1,3 @@
-# Authoring UI
-
 Authoring UI is aimed to be seamless. You author your UI as usual.
 
 * Create a canvas
