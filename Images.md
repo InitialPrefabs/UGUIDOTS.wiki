@@ -1,3 +1,43 @@
 ## Important!
+
 Currently, only Simple and Filled images are supported! If the ImageType is not set to Simple of Filled, the 
 `PerImageConvesionSystem` will throw an error.
+
+## How are images structured?
+
+Images are just quads with a texture that is UV mapped with a material. Each image entity stores SpriteData which 
+contains the inner/outer UV, padding, and min size. This adjusts the UV mappings of each image such that aspect ratio 
+is preserved.
+
+## Filled Images
+
+Filled images allow you only display a small portion of the image. While this has been attempted to match in terms of 
+feature parity with Unity's there is a large difference between UGUIDOTS' implementation vs Unity's implementation is 
+that the work is primarily done through the shader instead of the actual mesh.
+
+### Axis Fill
+
+The way the shader works is by clipping parts of the mesh in the fragment pass based on the fill amount of Image. For 
+**Axis** based fill, the shader's fill is determined by a float between 0 and 1. We also have the option to flip the 
+direction of the fill also.
+
+![axis-fill](images/axis-fill.gif)
+> The preview in the top left hand corner shows the visual representation of the fill.
+
+### Radial Fill
+
+For Radial Fills, the shader provides 3 values we can tweak:
+
+1. Angle
+ * This determines the origin of where the fill starts. This follows a unit circle, so 
+   * 0 degrees starts at the middle left
+   * 90 degrees, starts at the middle top
+   * 180 degrees, starts at the middle right
+   * 270 degrees, starts at the middle bottom
+2. Arc 1
+ * Starts the fill counter clockwise, decreasing the arc affects the fill amount starting from the bottom half of the image.
+3. Arc 2
+ * Starts the fill clockwise, decreasing the arc affects the fll amount starting from the top half of the image.
+
+![radial-fill](images/radial-fill.gif)
+> The preview in the top left hand corner shows the visual representation of the fill.
