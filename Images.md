@@ -12,10 +12,16 @@ is preserved.
 ## Filled Images
 
 Filled images allow you only display a small portion of the image. While this has been attempted to match in terms of 
-feature parity with Unity's there is a large difference between UGUIDOTS' implementation vs Unity's implementation is 
-that the work is primarily done through the shader instead of the actual mesh.
+feature parity with Unity's, there is a difference between UGUIDOTS' implementation vs Unity's implementation. The 
+fill amount for UGUIDOTS is down on a shader level, while Unity's implementation is done in the actual mesh 
+(effectively GPU vs CPU).
 
-### Axis Fill
+### Draw Calls
+Because work is done on the GPU and by default all UI Elements are batched together to reduce draw calls, filled images 
+have 1 draw call per fill image and are not batched together. **This can make UGUIDOTS issue more draw calls than Unity's 
+UI system.**
+
+## Axis Fill
 
 The way the shader works is by clipping parts of the mesh in the fragment pass based on the fill amount of Image. For 
 **Axis** based fill, the shader's fill is determined by a float between 0 and 1. We also have the option to flip the 
@@ -24,7 +30,7 @@ direction of the fill also.
 ![axis-fill](images/axis-fill.gif)
 > The preview in the top left hand corner shows the visual representation of the fill.
 
-### Radial Fill
+## Radial Fill
 
 For Radial Fills, the shader provides 3 values we can tweak:
 
