@@ -21,6 +21,11 @@ Because work is done on the GPU and by default all UI Elements are batched toget
 have 1 draw call per fill image and are not batched together. **This can make UGUIDOTS issue more draw calls than Unity's 
 UI system.**
 
+The reason behind issuing a single draw call per fill image is because we want filled images to be unique. This is one 
+of the caveats of having the work done on the GPU. If the images were all batched together with the shader, then we 
+may run the risk of one fill settings accidentally applying to a different image. (Additionally we avoid having to 
+create the same material over and over again to support fill types.)
+
 ## Axis Fill
 
 The way the shader works is by clipping parts of the mesh in the fragment pass based on the fill amount of Image. For 

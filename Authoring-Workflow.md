@@ -60,3 +60,9 @@ at the **Instance ID** is updated.
 
 Click the `Remove Baked Canvas` data to remove the baked information from the Scriptable Object. This will set the 
 `Instance ID` to 0, which is an invalid ID.
+
+## Authoring Images
+
+Currently on Filled and Simple images are supported. Tiled and sliced images will throw an error during conversion. 
+When authoring Filled Images, it is recommended to use the DefaultImage material which can be found in 
+`UGUIDOTS/Materials`. Please see more information on the [Images](Images) page.
