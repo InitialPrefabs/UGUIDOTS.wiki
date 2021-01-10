@@ -52,3 +52,7 @@ and the material amongst different GameObjects are the same.
     that describes each submesh.
 * Enabled
   * Stores whether or not the Entity is enabled in the hierarchy.
+
+## Children Entities
+
+Universally, all children entities will ret

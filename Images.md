@@ -52,3 +52,8 @@ For Radial Fills, the shader provides 3 values we can tweak:
 
 ![radial-fill](images/radial-fill.gif)
 > The preview in the top left hand corner shows the visual representation of the fill.
+
+## When are images built?
+
+Images are built during conversion and when the resolution changes. Please see the page about 
+[Rebuilding UI](RebuildingUI).

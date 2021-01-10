@@ -33,4 +33,13 @@ When we build the next character, we use the advance and the width of the glyph 
 position of the character mesh. When we reach the end of the dimension, we figure out the next starting position 
 based on the line height.
 
-It is important to note that all characters are built into a single mesh.
+It is important to note that all characters are built into a single mesh, if text share the same material and font 
+atlas.
+
+For the details of the implementation of how Text is built, take a look at this OpenGL tutorial on 
+[text implementation](https://learnopengl.com/In-Practice/Text-Rendering).
+
+## When is text built?
+
+Text is built on conversion via the `HierarchyConversionSystem`, when you resize the screen resolution, or when you 
+update the text. Please see the page about [Rebuilding UI](RebuildingUI).
