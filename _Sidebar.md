@@ -2,7 +2,7 @@
 * [Authoring Workflow](Authoring-Workflow)
 * [Conversion Systems](ConversionSystems)
 * [Canvas](Canvas)
-* [Images](Image)
+* [Images](Images)
 * [Text](Text)
 * [Anchoring](Anchoring)
 * [Rebuilding UI](RebuildingUI)
