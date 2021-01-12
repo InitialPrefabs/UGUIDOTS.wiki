@@ -13,11 +13,15 @@ that is minimalist and bloat free.
   * [x] Simple
   * [ ] Sliced
   * [x] Filled
+  * [ ] Tiled
 * [x] Text
-* [x] Mesh Batching
+* [ ] Batching
+  * [x] Mesh Batching
+  * [ ] Automatic Dynamic Batching
 * [ ] Buttons
   * [ ] Legacy Inputs
   * [ ] New Inputs
+* [ ] Input fields
 
 ## Installation
 
