@@ -55,4 +55,25 @@ and the material amongst different GameObjects are the same.
 
 ## Children Entities
 
-Universally, all children entities will ret
+Children entities will get a component called `SubmeshIndex`, which defines which submesh the element belongs to. 
+For example, if a mesh has 5 sublevels and an Image entity is part of submesh index 0, that means the Image is part of 
+the first submesh.
+
+Dynamic Text is generally added to the last level of the submesh because they need to be rebuilt and we want to avoid 
+rebatching static elements everytime the text updates.
+
+## How are batches built?
+
+Batches are determined by the UI element's texture if available and its material. If UI elements share the same 
+textures and materials, then they should be batched together to reduce the draw call. 
+
+### Why would you want to rebatch UI?
+
+Well, in the event you need to replace an image, it would make sense to detect if that image is used elsewhere in the 
+canvas. If it is, then we can determine whether or not it would make sense to rebatch the UI and redetermine how many 
+submeshes should exist in the UI.
+
+### Missing Features
+
+Currently, the ability to **rebatch** is not supported yet and will be worked on. This requires that elements are reanalyzed 
+and their `SubmeshIndex` is updated to accomodate its new Submesh that the UI element belongs to.
