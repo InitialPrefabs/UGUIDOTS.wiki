@@ -2,6 +2,19 @@
 Features that are missing include, right to left support in languages, italics, masking, and various options for 
 overflowing text and cutting off overflowed text.
 
+## Font Face
+
+Font Face is information which describes the font. This includes information about the dimension of a character, the 
+bearings, and origin (where the character begins).
+
+### TextMeshPro
+
+Font Face information is generated via TextMeshPro and converted to its entity format via the `FontFaceInfo` component. 
+The reason TextMeshPro is used, is because it already generates the materials and bitmap textures used to display fonts.
+
+Regular Unity Text components resample the bitmap texture, which makes it difficult to use just to regenerate the 
+mesh across different threads.
+
 ## How is text structured?
 
 Text is mainly structured through a `DynamicBuffer` of `CharElement`s. This is effectively a dynamic character array 
@@ -43,3 +56,16 @@ For the details of the implementation of how Text is built, take a look at this 
 
 Text is built on conversion via the `HierarchyConversionSystem`, when you resize the screen resolution, or when you 
 update the text. Please see the page about [Rebuilding UI](RebuildingUI).
+
+### When is text updated?
+
+Text is marked to be rebuilt when the value changes. This is only true for dynamic text. This is done through the 
+`SignalRebuildOnTextChangeSystem`. The `SignalRebuildOnTextChangeSystem` internally stores a hashmap of dynamic text 
+entities and a hash of their `DynamicBuffer<Char>`. 
+
+If the **hash of the text changes from the hash of the previous known text**, the `SignalRebuildOnTextChangeSystem` 
+marks the Canvas entity to be updated via a `OnDynamicTextChangeTag`. 
+
+When the Canvas entity is marked with an `OnDynamicTextChangeTag` component. This tells the `BuildDynamicTextSystem` 
+to resize the `Vertex` and `Index` buffers. Static content is not touched manipulated and remains untouched during 
+this process.
