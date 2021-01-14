@@ -6,3 +6,5 @@
 * [Text](Text)
 * [Anchoring](Anchoring)
 * [Rebuilding UI](RebuildingUI)
+* [Inputs](Inputs)
+* [Buttons](Buttons)
