@@ -8,3 +8,4 @@
 * [Rebuilding UI](RebuildingUI)
 * [Inputs](Inputs)
 * [Buttons](Buttons)
+* [Rendering](Rendering)
