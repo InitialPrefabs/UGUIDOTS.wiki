@@ -74,3 +74,18 @@ specifically used for Standalone PC/Mac/Linux and stores a KeyCode to detect cli
 
 The `CursorAuthoring` component stores how many clicks you want to account for. This is generally used for mobile, 
 where you can use multiple fingers as inputs.
+
+## Authoring Rendering
+
+To interface with URP, we use a Scriptable Render Pass (SRP), which executes the rendering step. The SRP is typically 
+called the an `Orthographic Render Pass`. To create one, in your Forward Renderer asset, click Add Renderer Feature -> 
+Orthographic Render Feature.
+
+![orthographic-render-feature](images/orthographic_render_feature.png)
+
+The render feature must be linked with the `OrthographicRenderSystem`. This is done via the `RenderCommandAuthoring` 
+component. You must assign the RenderFeature in the component and a runtime `ConvertToEntity`. This cannot be done 
+in subscenes due to limitations of adding managed components and baking that data in subscenes. You may get an error 
+in the console about the subscene header missing.
+
+![render-authoring](images/render_authoring.png)
